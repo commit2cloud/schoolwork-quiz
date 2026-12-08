@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="History Chapter 7 practice quizzes for sections 7.1 through 7.4: European monarchies, political change, and the Enlightenment.">
-<title>Ch7 Quiz</title>
+<meta name="description" content="History Chapter 6 practice quizzes for Lessons 3, 4, 5, and 6: The Global Connections, 1415-1796.">
+<title>Ch6 Quiz</title>
 <script>
   (() => {
     const param = new URLSearchParams(window.location.search).get("scoutTheme");
@@ -136,33 +136,36 @@ summary { cursor:pointer; font-weight:700; }
 </head>
 <body>
 <header>
-  <span class="brand">Ch7 Quiz <span class="muted">/ History</span></span>
-  <span class="pill" id="progress">Choose a section</span>
+  <span class="brand">Ch6 Quiz <span class="muted">/ History</span></span>
+  <a class="pill" href="../../">All subjects</a>
+  <span class="pill" id="progress">Choose a lesson</span>
   <span class="pill" id="runningScore">Correct: 0</span>
 </header>
 <main>
   <section id="home">
-    <p class="eyebrow">History / Chapter 7</p>
-    <h1>Ch7 Quiz</h1>
-    <p class="muted">European monarchies, political change, and the Enlightenment. Choose a section, answer one question at a time, and review anything you miss.</p>
+    <p class="eyebrow">History / Chapter 6 / 1415-1796</p>
+    <h1>Ch6 Quiz</h1>
+    <p class="muted">The Global Connections. Choose a lesson, answer one question at a time, and review anything you miss.</p>
     <div class="toolbar">
       <label><input id="shuffleQuestions" type="checkbox" checked>Shuffle questions</label>
-      <button class="btn secondary" id="allLessons" disabled>Practice all four sections</button>
+      <button class="btn secondary" id="allLessons" disabled>Practice all four lessons</button>
     </div>
     <p id="error" role="alert"></p>
     <div class="grid" id="lessonCards"></div>
-    <p class="muted" style="margin-top:24px">Four choices per question, one correct answer. Questions are based on the uploaded class notes. Scores are tracked during each round, not stored online.</p>
+    <p class="muted" style="margin-top:24px">Four choices per question, one correct answer. Short-answer questions and outline statements have been adapted for multiple choice. Scores are tracked during each round, not stored online.</p>
     <details>
-      <summary>About the notes and sources</summary>
+      <summary>About corrected answers and sources</summary>
       <div class="sources">
-        <p>This quiz follows the uploaded class notes and is organized into sections 7.1–7.4. The notes’ key terms and themes are used to frame the questions; explanations add context where a short note needs clarification.</p>
-        <p>Names, dates, handwriting, and photographs are not included in the quiz.</p>
+        <p>Red marks were checked rather than automatically treated as proof that an answer was wrong. Cartier claimed land for France; Champlain founded Quebec. Europe, Africa, and the Americas is the correct triangular-trade answer.</p>
+        <p>Class notes confirm the Lesson 6 terms <strong>free-enterprise system</strong>, private business ownership, supply and demand, and mercantilism as competition-driven policy. The notes do not identify the exact three words for the “modern ___, ___, and ___” blank or settle whether “parent country” is the expected textbook term; those answers remain flagged.</p>
+        <p>The Lesson 5 notes give about <strong>9.5 million enslaved Africans</strong> in the Atlantic trade; that is a number transported/enslaved, not a death toll. The separate Middle Passage death estimate in the quiz is about <strong>2 million</strong>, rounded from an estimate of roughly 1.8 million. Counts vary and the textbook's expected number is still unconfirmed.</p>
+        <p>Names, grades, handwriting, and worksheet photographs are not included on this public page.</p>
         <div id="sourceList"></div>
       </div>
     </details>
   </section>
   <section id="quiz" hidden>
-    <div class="toolbar"><button class="btn secondary" id="backHome">Back to sections</button><span class="muted">Keys 1-4: choose an answer. Enter after answering: next.</span></div>
+    <div class="toolbar"><button class="btn secondary" id="backHome">Back to lessons</button><span class="muted">Keys 1-4: choose an answer. Enter after answering: next.</span></div>
     <div class="qbox"><span class="tag" id="questionTag"></span><h2 id="question" tabindex="-1"></h2></div>
     <div class="answers" id="answers"></div>
     <div class="feedback" id="feedback" aria-live="polite" hidden>
@@ -182,7 +185,7 @@ summary { cursor:pointer; font-weight:700; }
     <div class="toolbar">
       <button class="btn" id="retry">Retry missed questions</button>
       <button class="btn secondary" id="replay">Play this round again</button>
-      <button class="btn secondary" id="resultsHome">Choose a section</button>
+      <button class="btn secondary" id="resultsHome">Choose a lesson</button>
     </div>
     <h2 id="reviewTitle"></h2>
     <div id="review"></div>
@@ -210,7 +213,7 @@ summary { cursor:pointer; font-weight:700; }
   const missed = () => responses.filter(r => !r.correct).map(r => r.question);
   function showHome() {
     screen("home");
-    el("progress").textContent = "Choose a section";
+    el("progress").textContent = "Choose a lesson";
     el("runningScore").textContent = "Correct: 0";
     el("home").querySelector("h1").scrollIntoView({block:"start"});
   }
@@ -227,7 +230,7 @@ summary { cursor:pointer; font-weight:700; }
     const question = deck[position];
     el("progress").textContent = `Question ${position+1} / ${deck.length}`;
     el("runningScore").textContent = `Correct: ${correctCount()}`;
-    el("questionTag").textContent = `Section ${question.lesson} / ${question.ref}`;
+    el("questionTag").textContent = `Lesson ${question.lesson} / Sheet ${question.ref}`;
     el("question").textContent = question.q;
     el("feedback").hidden = true;
     el("answers").replaceChildren();
@@ -285,12 +288,12 @@ summary { cursor:pointer; font-weight:700; }
     const ids = [...new Set(deck.map(q => q.lesson))].sort();
     el("breakdown").innerHTML = `<table class="score-table"><thead><tr><th>Lesson</th><th>Correct</th></tr></thead><tbody>${ids.map(id => {
       const answers = responses.filter(r => r.question.lesson === id);
-      return `<tr><td>Section ${id}: ${escape(LESSONS[id])}</td><td>${answers.filter(r => r.correct).length} / ${answers.length}</td></tr>`;
+      return `<tr><td>Lesson ${id}: ${escape(LESSONS[id])}</td><td>${answers.filter(r => r.correct).length} / ${answers.length}</td></tr>`;
     }).join("")}</tbody></table>`;
     const wrong = responses.filter(r => !r.correct);
     el("retry").hidden = !wrong.length;
     el("reviewTitle").textContent = wrong.length ? "Review missed questions" : "Perfect score!";
-    el("review").innerHTML = wrong.map(r => `<article class="review-item"><p class="muted">Section ${r.question.lesson} / ${escape(r.question.ref)}</p><h3>${escape(r.question.q)}</h3><p>Your answer: ${escape(r.choice)}</p><p><strong class="correct-text">Correct: ${escape(r.question.choices[0])}</strong></p><p>${escape(r.question.why)}</p></article>`).join("");
+    el("review").innerHTML = wrong.map(r => `<article class="review-item"><p class="muted">Lesson ${r.question.lesson} / Sheet ${escape(r.question.ref)}</p><h3>${escape(r.question.q)}</h3><p>Your answer: ${escape(r.choice)}</p><p><strong class="correct-text">Correct: ${escape(r.question.choices[0])}</strong></p><p>${escape(r.question.why)}</p></article>`).join("");
     el("finalScore").scrollIntoView({block:"start"});
   }
   el("next").addEventListener("click", () => {
@@ -317,7 +320,7 @@ summary { cursor:pointer; font-weight:700; }
     for (const q of QUESTIONS) {
       if (!LESSONS[q.lesson] || !q.q || !q.why || q.choices.length !== 4 || new Set(q.choices).size !== 4 || q.choices.some(c => typeof c !== "string" || !c) || (q.source && !SOURCES[q.source])) throw new Error("Question data is invalid.");
     }
-    el("lessonCards").innerHTML = Object.entries(LESSONS).map(([id,title]) => `<article class="card"><p class="eyebrow">Section ${id}</p><h2>${escape(title)}</h2><p class="muted">${QUESTIONS.filter(q => q.lesson === id).length} questions</p><button class="btn" data-lesson="${id}">Start Section ${id}</button><p style="margin:12px 0 0"><a href="?lesson=${id}">Direct section link</a></p></article>`).join("");
+    el("lessonCards").innerHTML = Object.entries(LESSONS).map(([id,title]) => `<article class="card"><p class="eyebrow">Lesson ${id}</p><h2>${escape(title)}</h2><p class="muted">${QUESTIONS.filter(q => q.lesson === id).length} questions</p><button class="btn" data-lesson="${id}">Start Lesson ${id}</button><p style="margin:12px 0 0"><a href="?lesson=${id}">Direct lesson link</a></p></article>`).join("");
     document.querySelectorAll("[data-lesson]").forEach(button => button.addEventListener("click", () => begin(QUESTIONS.filter(q => q.lesson === button.dataset.lesson))));
     el("allLessons").disabled = false;
     el("allLessons").addEventListener("click", () => begin(QUESTIONS));
@@ -325,7 +328,7 @@ summary { cursor:pointer; font-weight:700; }
     const selected = params.get("lesson");
     if (selected !== null) {
       if (Object.hasOwn(LESSONS,selected)) begin(QUESTIONS.filter(q => q.lesson === selected));
-      else el("error").textContent = "That section is not available. Choose one of sections 7.1–7.4 below.";
+      else el("error").textContent = "That lesson is not available. Choose Lesson 3, 4, 5, or 6 below.";
     }
   } catch (error) {
     console.error("Quiz initialization failed:", error);
